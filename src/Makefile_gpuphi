@@ -1,0 +1,56 @@
+FC = mpif90
+
+# standard
+# FFLAGS = -O3 -cpp -DPRM4MPI -DPTCL1MPI -DAMDGPU -mcmodel=medium -DOPEN_MP -DSMP16 \
+#          -fopenmp -fopenmp-targets=amdgcn-amd-amdhsa -fopenmp-target-fast --offload-arch=gfx942 -g
+
+# KTI
+# FFLAGS = -O3 -cpp -DPRM4MPI -DPTCL1MPI -DAMDGPU -mcmodel=medium -DOPEN_MP -DSMP16 -DKTI \
+#          -fopenmp -fopenmp-targets=amdgcn-amd-amdhsa -fopenmp-target-fast --offload-arch=gfx942 -g
+
+# module gpuphi (domain decomposition only in phi), 2026-12-23
+# FFLAGS = -O3 -cpp -DPRM4MPI -DPTCL1MPI -DAMDGPU -DGPUPHI -mcmodel=medium -DOPEN_MP -DSMP16 \
+#          -fopenmp -fopenmp-targets=amdgcn-amd-amdhsa -fopenmp-target-fast --offload-arch=gfx942 -g
+
+# module gpuphi, KTI
+FFLAGS = -O3 -cpp -DPRM4MPI -DPTCL1MPI -DAMDGPU -DGPUPHI -mcmodel=medium -DOPEN_MP -DSMP16 -DKTI \
+         -fopenmp -fopenmp-targets=amdgcn-amd-amdhsa -fopenmp-target-fast --offload-arch=gfx942 -g
+
+# line number, KTI
+#FFLAGS = -gline-tables-only -O3 -cpp -DPRM4MPI -DPTCL1MPI -DAMDGPU -mcmodel=medium -DOPEN_MP -DSMP16 -DKTI\
+#         -fopenmp -fopenmp-targets=amdgcn-amd-amdhsa -fopenmp-target-fast --offload-arch=gfx942 -g
+
+# LDFLAGS = $(FFLAGS)
+
+# static arrays are not allocated twice (gpu.ver), optimization of the kernels at the link
+LDFLAGS = $(FFLAGS) \
+          -Xoffload-linker --version-script=gpu.ver -Xoffload-linker --gc-sections \
+          -Xoffload-linker -mllvm -Xoffload-linker -openmp-opt-max-iterations=2048 \
+          -Xoffload-linker -mllvm -Xoffload-linker -disable-machine-licm
+
+ROCMDIR=/opt/rocm-6.3.3
+# CC=hipcc
+# CFLAGS=--offload-arch=gfx942 -I$(ROCMDIR)/include
+# LIBS=-L$(ROCMDIR)/lib -lhiprand -lamdhip64
+
+OBJS = mega2027_open1.o
+BIN  = mega2027_open1_kti_gpuphi-4mpi.go
+
+.SUFFIXES: .f90 .o .cu
+
+#  default : a.out
+all:$(BIN)
+
+$(BIN) : $(OBJS)
+	$(FC) $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+
+.f90.o:
+	$(FC) $(FFLAGS) -c $*.f90
+
+.cu.o:
+	$(CC) $(CFLAGS) -c $*.cu
+
+clean :
+	rm -f *.o *.mod $(BIN)
+#	rm -f $(OBJS) $(OBJS:.o=.mod) $(BIN)
+

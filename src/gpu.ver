@@ -1,0 +1,4 @@
+{
+  global: __omp_*; __kmpc_*; __llvm_*; *.kd;
+  local: *;
+};

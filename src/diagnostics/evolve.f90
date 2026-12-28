@@ -46,7 +46,7 @@ program evolve
       integer::m_poloidal,n_toroidal,l_peak,n_fundamental
       real(8)::pi,twopi,t,wa,omega
 
-      file_in ='/data/usr1/itp001/itp001_001.harmonics'
+      file_in ='/data/todo/itp001/itp001_001.harmonics'
       file_out ='itp001_evol_m=32_n=+19_l=117-vrad.txt'
 
       write(6,*)'input jobname in a form like itp001'
@@ -94,7 +94,7 @@ loop_file: do no_serial = no_starting, no_ending
 !        open(10,file=file_in,form='unformatted',convert='BIG_ENDIAN')
         open(10,file=file_in,form='unformatted')
 
-      do while(ievol.le.ltime)
+      do while(ievol.lt.ltime) !2026-12-27
         read(10,end=9999)kst,t,r_psi,gpsi_nrm,q_psi &
                 ,vrad,vtheta,vphi,brad,btheta,bphi &
                 ,erad,etheta,ephi,prs,rho &

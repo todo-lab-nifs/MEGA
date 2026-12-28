@@ -45,7 +45,7 @@ program profile
       integer::n_fundamental
       real(8)::pi,twopi,t,amp_max,amp,alpha1,alpha2,alpha,theta0,phi0,sgn
 
-      file_in ='/data/usr1/itp023/itp023_001.harmonics'
+      file_in ='/data/todo/itp023/itp023_001.harmonics'
       file_out ='itp023_001_kstep=1000000_n=+01-vrad.txt'
 
       print *, 'input job name like itp023'

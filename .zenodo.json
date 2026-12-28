@@ -1,7 +1,8 @@
+
 {
   "title": "MEGA",
   "upload_type": "software",
-  "description": "MEGA is a simulation code for plasma physics research. This code is distributed under the MIT License, and proper citation of the associated publication is required when used.",
+  "description": "MEGA is a kinetic–magnetohydrodynamic (MHD) hybrid simulation code for magnetically confined plasmas, focusing on energetic-particle-driven instabilities, energetic particle transport, and kinetic effects of thermal ions and energetic particles. MEGA supports large-scale parallel simulations using MPI and OpenMP, with optimized implementations for modern CPU and GPU architectures, including Intel Xeon 6980P processors and AMD Instinct MI300A APUs. MEGA is distributed under the MIT License.",
   "creators": [
     {
       "name": "Todo, Yasushi",
@@ -11,10 +12,15 @@
   ],
   "keywords": [
     "plasma physics",
-    "simulation",
+    "nuclear fusion",
+    "magnetohydrodynamics",
+    "kinetic-MHD hybrid simulation",
     "Alfvén eigenmodes",
     "energetic particles",
-    "tokamak"
+    "kinetic thermal ions",
+    "tokamak",
+    "high-performance computing",
+    "GPU computing"
   ],
   "license": "MIT",
   "related_identifiers": [
@@ -24,5 +30,6 @@
       "resource_type": "publication-article"
     }
   ],
-  "notes": "When using this code, please cite the following article: Todo, Y., 'Energetic particle driven Alfvén eigenmodes and associated energetic particle redistribution in a tokamak burning plasma', Nuclear Fusion, 2025. https://doi.org/10.1088/1741-4326/ae059f"
+  "notes": "If you use MEGA in your research, please cite the following publication: Y. Todo et al., Energetic particle driven Alfvén eigenmodes and associated energetic particle redistribution in a tokamak burning plasma, Nuclear Fusion 65 (2025) 102003. https://doi.org/10.1088/1741-4326/ae059f"
 }
+
